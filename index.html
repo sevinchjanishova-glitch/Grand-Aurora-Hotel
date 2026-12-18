@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Aurora Hotel | Премиум Мейманкана Брондоо</title>
+    <meta name="description" content="Grand Aurora Hotel - люкс мейманкана. Бөлмөлөрдү онлайн брондоо, эң мыкты баалар жана кызматтар.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon"><i class="fas fa-crown"></i></span>
+                <span class="logo-text">GRAND <span>AURORA</span></span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Башкы бет</a></li>
+                <li><a href="#rooms" class="nav-link">Бөлмөлөр</a></li>
+                <li><a href="#services" class="nav-link">Кызматтар</a></li>
+                <li><a href="#about" class="nav-link">Биз жөнүндө</a></li>
+                <li><a href="#reviews" class="nav-link">Пикирлер</a></li>
+                <li><a href="#contact" class="nav-link">Байланыш</a></li>
+                <li><a href="#booking" class="nav-link btn-nav">Брондоо</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Люкс жана Комфорт</p>
+            <h1 class="hero-title">Grand Aurora Hotel</h1>
+            <p class="hero-description">Эң жогорку деңгээлдеги эс алуу жана унутулгус тажрыйба. Премиум бөлмөлөр, эң мыкты кызмат жана заманбап ыңгайлуулуктар.</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn btn-primary">Бөлмөнү брондоо</a>
+                <a href="#rooms" class="btn btn-outline">Бөлмөлөрдү көрүү</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#rooms"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <div class="search-item">
+                    <label><i class="fas fa-calendar-alt"></i> Келүү күнү</label>
+                    <input type="date" id="search-checkin">
+                </div>
+                <div class="search-item">
+                    <label><i class="fas fa-calendar-alt"></i> Кетүү күнү</label>
+                    <input type="date" id="search-checkout">
+                </div>
+                <div class="search-item">
+                    <label><i class="fas fa-user"></i> Коноктор</label>
+                    <select id="search-guests">
+                        <option value="1">1 конок</option>
+                        <option value="2" selected>2 конок</option>
+                        <option value="3">3 конок</option>
+                        <option value="4">4 конок</option>
+                        <option value="5">5+ конок</option>
+                    </select>
+                </div>
+                <div class="search-item">
+                    <label><i class="fas fa-bed"></i> Бөлмө түрү</label>
+                    <select id="search-room-type">
+                        <option value="all">Бардыгы</option>
+                        <option value="standard">Standard</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="luxury">Luxury</option>
+                        <option value="family">Family</option>
+                        <option value="presidential">Presidential</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary search-btn" onclick="filterRooms()">
+                    <i class="fas fa-search"></i> Издөө
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="rooms section" id="rooms">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Биздин коллекция</p>
+                <h2 class="section-title">Люкс Бөлмөлөр</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="rooms-controls">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Бардыгы</button>
+                    <button class="filter-btn" data-filter="standard">Standard</button>
+                    <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+                    <button class="filter-btn" data-filter="luxury">Luxury</button>
+                    <button class="filter-btn" data-filter="family">Family</button>
+                    <button class="filter-btn" data-filter="presidential">Presidential</button>
+                </div>
+                <div class="sort-group">
+                    <label>Сорттоо:</label>
+                    <select id="sort-rooms" onchange="sortRooms()">
+                        <option value="default">Демейки</option>
+                        <option value="price-asc">Баасы: төмөндөн жогоруга</option>
+                        <option value="price-desc">Баасы: жогорудан төмөнгө</option>
+                        <option value="name">Аталышы боюнча</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rooms-grid" id="rooms-grid">
+                <!-- Rooms will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Эмнени сунуштайбыз</p>
+                <h2 class="section-title">Премиум Кызматтар</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wifi"></i></div>
+                    <h3>Акысыз Wi-Fi</h3>
+                    <p>Бардык аймакта жогорку ылдамдыктагы интернет</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-swimming-pool"></i></div>
+                    <h3>Бассейн</h3>
+                    <p>Ачык жана жабык люкс бассейндер</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Спа & Велнес</h3>
+                    <p>Толук спа комплекс жана массаж</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Ресторан</h3>
+                    <p>Эл аралык жана улуттук ашкана</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h3>Фитнес борбор</h3>
+                    <p>Заманбап тренажерлор 24/7</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-car"></i></div>
+                    <h3>Трансфер</h3>
+                    <p>Аэропорттон жана шаар ичинде</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-concierge-bell"></i></div>
+                    <h3>Консьерж</h3>
+                    <p>24 сааттык жеке жардам</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-parking"></i></div>
+                    <h3>Паркинг</h3>
+                    <p>Коопсуз жана акысыз унаа токтотуучу жай</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80" alt="Grand Aurora Hotel">
+                    <div class="about-badge">
+                        <span class="badge-number">15+</span>
+                        <span class="badge-text">Жылдык<br>тажрыйба</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <p class="section-subtitle">Биздин окуя</p>
+                    <h2 class="section-title">Grand Aurora Hotel</h2>
+                    <div class="title-line left"></div>
+                    <p>Grand Aurora Hotel — бул люкс жана ыңгайлуулуктун айкалышы. 15 жылдан ашык тажрыйба менен биз ар бир конокко унутулгус тажрыйба тартуулайбыз.</p>
+                    <p>Биздин мейманкана заманбап дизайн, жогорку сапаттагы кызмат жана эң мыкты ыңгайлуулуктар менен айырмаланат. Ар бир бөлмө деталдуу ойлонулган жана комфортту камсыз кылат.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">120+</span>
+                            <span class="stat-label">Бөлмө</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Кызматкер</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">Рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Кардарлар эмне дейт</p>
+                <h2 class="section-title">Пикирлер</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Эң мыкты мейманкана! Бөлмөлөрү таза, кызматкерлери абдан сылык жана кесипкөй. Кайра келүүнү пландаштырып жатабыз."</p>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Айгерим">
+                        <div>
+                            <h4>Айгерим С.</h4>
+                            <span>Presidential Suite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Люкс деңгээлдеги эс алуу. Спа жана ресторан өзгөчө таасир калтырды. Баарына сунуштайм!"</p>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Нурлан">
+                        <div>
+                            <h4>Нурлан Б.</h4>
+                            <span>Luxury Room</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"Үй-бүлөбүз менен эс алдык. Family Room ыңгайлуу жана кенен. Балдар үчүн бардык шарттар бар."</p>
+                    <div class="review-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Гүлназ">
+                        <div>
+                            <h4>Гүлназ Т.</h4>
+                            <span>Family Room</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking section" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Онлайн брондоо</p>
+                <h2 class="section-title">Бөлмөнү брондоо</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="booking-wrapper">
+                <div class="booking-form-container">
+                    <form id="booking-form" class="booking-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="full-name"><i class="fas fa-user"></i> Аты-жөнү *</label>
+                                <input type="text" id="full-name" name="fullName" required placeholder="Толук атыңызды жазыңыз">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone"><i class="fas fa-phone"></i> Телефон номери *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+996 XXX XXX XXX">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" id="email" name="email" placeholder="email@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="guests"><i class="fas fa-users"></i> Коноктордун саны *</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="1">1 конок</option>
+                                    <option value="2" selected>2 конок</option>
+                                    <option value="3">3 конок</option>
+                                    <option value="4">4 конок</option>
+                                    <option value="5">5 конок</option>
+                                    <option value="6">6+ конок</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkin"><i class="fas fa-calendar-check"></i> Келүү күнү *</label>
+                                <input type="date" id="checkin" name="checkin" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="checkout"><i class="fas fa-calendar-times"></i> Кетүү күнү *</label>
+                                <input type="date" id="checkout" name="checkout" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="room-type"><i class="fas fa-bed"></i> Бөлмөнүн түрү *</label>
+                            <select id="room-type" name="roomType" required>
+                                <option value="">Тандаңыз</option>
+                                <option value="standard">Standard Room — 8,500 сом</option>
+                                <option value="deluxe">Deluxe Room — 12,500 сом</option>
+                                <option value="luxury">Luxury Room — 18,000 сом</option>
+                                <option value="family">Family Room — 15,000 сом</option>
+                                <option value="presidential">Presidential Suite — 35,000 сом</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="special-requests"><i class="fas fa-comment"></i> Кошумча каалоолор</label>
+                            <textarea id="special-requests" name="specialRequests" rows="3" placeholder="Эгерде кошумча каалоолоруңуз болсо..."></textarea>
+                        </div>
+                        <div class="form-availability" id="availability-status"></div>
+                        <button type="button" class="btn btn-outline full-width" onclick="checkAvailability()">
+                            <i class="fas fa-search"></i> Бош бөлмөлөрдү текшерүү
+                        </button>
+                        <button type="submit" class="btn btn-primary full-width">
+                            <i class="fas fa-check-circle"></i> Брондоону ырастоо
+                        </button>
+                    </form>
+                </div>
+                <div class="booking-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-shield-alt"></i> Коопсуз брондоо</h3>
+                        <p>Сиздин маалыматтарыңыз толук корголгон. Брондоо ырастоодон кийин гана төлөм алынат.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-clock"></i> Ийкемдүү жокко чыгаруу</h3>
+                        <p>Келүү күнүнөн 48 саат мурун акысыз жокко чыгаруу мүмкүнчүлүгү.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3><i class="fas fa-headset"></i> 24/7 Колдоо</h3>
+                        <p>Суроолоруңуз болсо, биздин команда ар дайым жардамга даяр.</p>
+                    </div>
+                    <div class="info-card highlight">
+                        <h3><i class="fas fa-gift"></i> Атайын сунуш</h3>
+                        <p>3 түн жана андан көп брондогондо <strong>15% арзандатуу</strong>!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Биз менен байланышыңыз</p>
+                <h2 class="section-title">Байланыш</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Дарек</h4>
+                            <p>Бишкек шаары, Чүй проспектиси 123<br>Кыргызстан</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+996 312 123 456<br>+996 555 789 012</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@grandaurora.kg<br>booking@grandaurora.kg</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Иштөө убактысы</h4>
+                            <p>Ресепшн: 24/7<br>Ресторан: 07:00 - 23:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" placeholder="Атыңыз" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contact-email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contact-subject" placeholder="Тема" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contact-message" rows="5" placeholder="Билдирүүңүз..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary full-width">Жөнөтүү</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.123456789!2d74.5698!3d42.8746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDUyJzI4LjYiTiA3NMKwMzQnMTEuMyJF!5e0!3m21!1sru!2skg!4v1700000000000!5m2!1sru!2skg" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0; border-radius: 12px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="admin-modal">
+        <div class="modal-content admin-modal">
+            <span class="modal-close" onclick="closeAdmin()">&times;</span>
+            <h2><i class="fas fa-user-shield"></i> Администратор панели</h2>
+            <div id="admin-login" class="admin-login">
+                <p>Админ кирүү үчүн сырсөз киргизиңиз (демо: <strong>admin123</strong>)</p>
+                <input type="password" id="admin-password" placeholder="Сырсөз">
+                <button class="btn btn-primary" onclick="adminLogin()">Кирүү</button>
+            </div>
+            <div id="admin-dashboard" class="admin-dashboard" style="display:none;">
+                <div class="admin-header">
+                    <h3>Брондоолор тизмеси</h3>
+                    <button class="btn btn-outline btn-sm" onclick="exportBookings()">Экспорт</button>
+                </div>
+                <div class="bookings-table-wrapper">
+                    <table class="bookings-table" id="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Аты-жөнү</th>
+                                <th>Телефон</th>
+                                <th>Бөлмө</th>
+                                <th>Келүү</th>
+                                <th>Кетүү</th>
+                                <th>Коноктор</th>
+                                <th>Статус</th>
+                                <th>Аракет</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-body">
+                        </tbody>
+                    </table>
+                </div>
+                <button class="btn btn-outline" onclick="adminLogout()">Чыгуу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirm-modal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Брондоо ийгиликтүү!</h2>
+            <p id="confirm-message"></p>
+            <div class="confirm-details" id="confirm-details"></div>
+            <button class="btn btn-primary" onclick="closeConfirm()">Жабуу</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#home" class="logo footer-logo">
+                        <span class="logo-icon"><i class="fas fa-crown"></i></span>
+                        <span class="logo-text">GRAND <span>AURORA</span></span>
+                    </a>
+                    <p>Люкс мейманкана — эң жогорку деңгээлдеги эс алуу жана унутулгус тажрыйба үчүн.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Тез шилтемелер</h4>
+                    <ul>
+                        <li><a href="#home">Башкы бет</a></li>
+                        <li><a href="#rooms">Бөлмөлөр</a></li>
+                        <li><a href="#services">Кызматтар</a></li>
+                        <li><a href="#about">Биз жөнүндө</a></li>
+                        <li><a href="#contact">Байланыш</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Бөлмөлөр</h4>
+                    <ul>
+                        <li><a href="#rooms">Standard Room</a></li>
+                        <li><a href="#rooms">Deluxe Room</a></li>
+                        <li><a href="#rooms">Luxury Room</a></li>
+                        <li><a href="#rooms">Family Room</a></li>
+                        <li><a href="#rooms">Presidential Suite</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Байланыш</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> Бишкек, Чүй пр. 123</li>
+                        <li><i class="fas fa-phone"></i> +996 312 123 456</li>
+                        <li><i class="fas fa-envelope"></i> info@grandaurora.kg</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Grand Aurora Hotel. Бардык укуктар корголгон.</p>
+                <p class="admin-link"><a href="#" onclick="openAdmin(); return false;">Админ панел</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button class="back-to-top" id="back-to-top" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
